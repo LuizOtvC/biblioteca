@@ -16,5 +16,13 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface UsuarioRepository extends JpaRepository <UsuarioDto, Long>{
+    
+    @Query("select u from UsuarioDto u where u.email = ?1 and u.senha = ?2")
         Optional<UsuarioDto> findByEmailAndPassword(String email, String senha);
+        
+        @Query("select u from UsuarioDto u where u.email = ?1")
+        Optional<UsuarioDto> findByEmail(String email);
+        
+        @Query("select u from UsuarioDto u where u.role = ?1")
+        Optional<UsuarioDto> findByRole(boolean role);
 }

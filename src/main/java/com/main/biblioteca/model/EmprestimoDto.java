@@ -6,6 +6,7 @@ package com.main.biblioteca.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -28,10 +29,10 @@ public class EmprestimoDto {
     private Date dataRetirada;
     @Column(name = "data_devolucao")
     private Date dataDevolucao;
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "livro", referencedColumnName = "id", nullable = false)
     private LivroDto livroId;
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "usuario", referencedColumnName = "id", nullable = false)
     private UsuarioDto usuarioId;
 
